@@ -88,16 +88,32 @@ ACT groups are very small.
 The ASVAB results include many people with no reported SAT or ACT score, so
 its larger spread does not show that it predicts college completion better.
 
-## Machine Learning Extension (in progress)
-Can we predict who completes a bachelor's degree, and does the model work
-equally well across groups?
+## Machine Learning: Prediction and Fairness Audit
+Logistic regression predicting bachelor's completion from ASVAB percentile,
+SAT/ACT score ranges and 1997 household income. Sex was excluded from the
+model and used only for the audit.
 
-- Compare logistic regression and gradient boosting with cross-validation
-- Planned: held-out evaluation, feature importance, and error and calibration audit
-- Research project only; not for admissions or other decisions about people
+**Held-out test set (n=1,309):** AUC 0.85, accuracy 79%, Brier score 0.145.
 
-Install the added dependency with `pip install scikit-learn`, then run
-`python src/model.py` after `src/clean.py`.
+| Group | n | Actual rate | Predicted rate | Missed graduates |
+|---|---|---|---|---|
+| All | 1,309 | 32% | 32% | 40% |
+| Female | 676 | 37% | 33% | 42% |
+| Male | 633 | 28% | 32% | 38% |
+| Low income | 344 | 15% | 17% | 65% |
+| Middle income | 336 | 31% | 31% | 43% |
+| High income | 301 | 50% | 52% | 23% |
+| Income missing | 328 | 36% | 33% | 50% |
+
+**Findings**
+- Good overall calibration can hide large differences in errors between groups.
+- In cross-validation, knowing only whether a score was reported (plus ASVAB)
+  performed about as well as using the score ranges (AUC 0.843 vs. 0.845).
+- The model was overconfident for the highest predicted probabilities.
+
+Error rates use a 0.5 cutoff. Results are unweighted, have no confidence
+intervals, and siblings may be split between training and test data.
+This model should not be used to make decisions about people.
 
 ## How to Run
 1. Clone this repository.
