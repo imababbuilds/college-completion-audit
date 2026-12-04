@@ -88,13 +88,25 @@ ACT groups are very small.
 The ASVAB results include many people with no reported SAT or ACT score, so
 its larger spread does not show that it predicts college completion better.
 
+## Machine Learning Extension (in progress)
+Can we predict who completes a bachelor's degree, and does the model work
+equally well across groups?
+
+- Compare logistic regression and gradient boosting with cross-validation
+- Planned: held-out evaluation, feature importance, and error and calibration audit
+- Research project only; not for admissions or other decisions about people
+
+Install the added dependency with `pip install scikit-learn`, then run
+`python src/model.py` after `src/clean.py`.
+
 ## How to Run
 1. Clone this repository.
-2. Install dependencies: `pip install pandas matplotlib scipy`
+2. Install dependencies: `pip install -r requirements.txt`
 3. Create `data` and `figures` folders if they don't exist.
 4. Save your NLSY97 download as `data/nlsy97.csv`.
 5. Run `python src/clean.py`
 6. Run `python src/analyze.py`
+7. Run `python src/model.py`
 
 ## Limitations
 - The ASVAB is not an official IQ test.
