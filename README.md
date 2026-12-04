@@ -1,4 +1,4 @@
-# Test Scores and College Outcomes
+# College Completion Prediction & Fairness Audit
 
 ## Overview
 This project explores how SAT and ACT scores relate to performance on the ASVAB,
